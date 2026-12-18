@@ -387,6 +387,64 @@
     background:var(--sg-bg,var(--chip-line));
   }
 
+
+  /* ---------- daftar karyawan ---------- */
+  .r-leader{--role:#c8102e;--role-ink:#b91c1c}
+  .r-co{--role:#ea580c;--role-ink:#c2410c}
+  .r-packer{--role:#0f766e;--role-ink:#0f766e}
+  .r-rider{--role:#2456a6;--role-ink:#1d4ed8}
+  @media (prefers-color-scheme: dark){
+    .r-leader{--role-ink:#ff8a94}
+    .r-co{--role-ink:#fdba74}
+    .r-packer{--role-ink:#5eead4}
+    .r-rider{--role-ink:#93c5fd}
+  }
+  .emp-card{overflow:hidden}
+  .emp-cols{
+    display:flex;align-items:center;justify-content:space-between;gap:11px;
+    background:var(--grad);color:#fff;padding:10px 14px;
+    font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+    border-bottom:2px solid #14b8a6;
+  }
+  .emp-cols-grade{flex:none;width:44px;text-align:center}
+  .emp-group-head{
+    display:flex;align-items:center;gap:8px;padding:11px 14px 9px;
+    background:var(--surface2);border-bottom:1px solid var(--line);
+  }
+  .role-dot{flex:none;width:11px;height:11px;border-radius:3.5px;background:var(--role);border:1px solid rgba(0,0,0,.25)}
+  .emp-group-head h3{margin:0;flex:1;min-width:0;font-size:14.5px;font-weight:800;color:var(--role-ink)}
+  .emp-count{
+    flex:none;font-size:12px;font-weight:700;color:var(--muted);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 9px;
+  }
+  .emp-row{display:flex;align-items:center;gap:11px;padding:9px 14px;border-bottom:1px solid var(--line)}
+  .emp-group .emp-row:last-child{border-bottom:none}
+  .avatar{
+    flex:none;width:40px;height:40px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:color-mix(in srgb,var(--role) 14%,var(--surface));
+    border:1.5px solid var(--role);color:var(--role-ink);
+    font-weight:800;font-size:13px;letter-spacing:.3px;
+  }
+  .emp-main{flex:1;min-width:0}
+  .emp-name{font-weight:800;font-size:14.5px;line-height:1.25;overflow-wrap:anywhere}
+  .emp-meta{color:var(--muted);font-size:12.5px;margin-top:1px}
+  .emp-meta .nik{font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .grade{flex:none;width:44px;text-align:center}
+  .grade b{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:10px;
+    background:var(--surface2);border:1.5px solid var(--chip-line);
+    font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:600;
+  }
+  .emp-row.r-leader .grade b{background:var(--grad);color:#fff;border-color:transparent}
+  .grade.missing b{color:var(--muted);border-style:dashed}
+  .emp-note{margin:0;padding:11px 14px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+  @media (max-width:560px){
+    nav.tabs .wrap{gap:6px}
+    nav.tabs a{font-size:13px;padding:9px 3px}
+  }
+
   footer{margin-top:30px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.6}
 
   /* lightbox */
@@ -490,8 +548,9 @@
 <nav class="tabs" aria-label="Bagian halaman">
   <div class="wrap">
     <a href="#layout" id="tabLayout" class="active">Layout</a>
-    <a href="#signage" id="tabSignage">Warna Signage</a>
+    <a href="#signage" id="tabSignage">Signage</a>
     <a href="#planogram" id="tabPlano">Planogram</a>
+    <a href="#karyawan" id="tabKaryawan">Karyawan</a>
   </div>
 </nav>
 
@@ -928,6 +987,142 @@
     </div>
 
     <div id="detail"></div>
+  </section>
+
+
+  <!-- ============ DAFTAR KARYAWAN ============ -->
+  <section id="karyawan">
+    <h2 class="sec"><span class="no">04</span>Daftar Karyawan</h2>
+    <p class="sec-sub">Personil toko DS Bhayangkara &middot; 14 orang &middot; 11 laki-laki, 3 perempuan</p>
+
+    <div class="card emp-card">
+      <div class="emp-cols"><span>Nama / NIK</span><span class="emp-cols-grade">Grade</span></div>
+      <div class="emp-group r-leader">
+        <div class="emp-group-head"><span class="role-dot" aria-hidden="true"></span><h3>Dark Store Leader</h3><span class="emp-count">1 orang</span></div>
+        <div class="emp-row r-leader">
+          <span class="avatar" aria-hidden="true">B</span>
+          <div class="emp-main">
+            <div class="emp-name">BADARUDDIN</div>
+            <div class="emp-meta"><span class="nik">20071288</span> &middot; Laki-laki</div>
+          </div>
+          <span class="grade"><b>7</b></span>
+        </div>
+      </div>
+      <div class="emp-group r-co">
+        <div class="emp-group-head"><span class="role-dot" aria-hidden="true"></span><h3>Dark Store Co-Leader</h3><span class="emp-count">4 orang</span></div>
+        <div class="emp-row r-co">
+          <span class="avatar" aria-hidden="true">Y</span>
+          <div class="emp-main">
+            <div class="emp-name">YULIANTI</div>
+            <div class="emp-meta"><span class="nik">21116079</span> &middot; Perempuan</div>
+          </div>
+          <span class="grade"><b>6</b></span>
+        </div>
+        <div class="emp-row r-co">
+          <span class="avatar" aria-hidden="true">MH</span>
+          <div class="emp-main">
+            <div class="emp-name">MUHAMMAD HAFID</div>
+            <div class="emp-meta"><span class="nik">22041756</span> &middot; Laki-laki</div>
+          </div>
+          <span class="grade"><b>5</b></span>
+        </div>
+        <div class="emp-row r-co">
+          <span class="avatar" aria-hidden="true">MF</span>
+          <div class="emp-main">
+            <div class="emp-name">MOCHAMAD FIQRI NUR FAUZAN</div>
+            <div class="emp-meta"><span class="nik">24020711</span> &middot; Laki-laki</div>
+          </div>
+          <span class="grade"><b>5</b></span>
+        </div>
+        <div class="emp-row r-co">
+          <span class="avatar" aria-hidden="true">DP</span>
+          <div class="emp-main">
+            <div class="emp-name">DAYAT PURNOMO</div>
+            <div class="emp-meta"><span class="nik">22092985</span> &middot; Laki-laki</div>
+          </div>
+          <span class="grade"><b>5</b></span>
+        </div>
+      </div>
+      <div class="emp-group r-packer">
+        <div class="emp-group-head"><span class="role-dot" aria-hidden="true"></span><h3>Packer</h3><span class="emp-count">5 orang</span></div>
+        <div class="emp-row r-packer">
+          <span class="avatar" aria-hidden="true">YP</span>
+          <div class="emp-main">
+            <div class="emp-name">YANWAR EKA PUTRA</div>
+            <div class="emp-meta"><span class="nik">24081559</span> &middot; Laki-laki</div>
+          </div>
+          <span class="grade"><b>4</b></span>
+        </div>
+        <div class="emp-row r-packer">
+          <span class="avatar" aria-hidden="true">RF</span>
+          <div class="emp-main">
+            <div class="emp-name">RIZKIA FUTRA</div>
+            <div class="emp-meta"><span class="nik">24033472</span> &middot; Laki-laki</div>
+          </div>
+          <span class="grade"><b>4</b></span>
+        </div>
+        <div class="emp-row r-packer">
+          <span class="avatar" aria-hidden="true">S</span>
+          <div class="emp-main">
+            <div class="emp-name">SUKMAJAYA</div>
+            <div class="emp-meta"><span class="nik">23098879</span> &middot; Laki-laki</div>
+          </div>
+          <span class="grade"><b>4</b></span>
+        </div>
+        <div class="emp-row r-packer">
+          <span class="avatar" aria-hidden="true">R</span>
+          <div class="emp-main">
+            <div class="emp-name">REZA</div>
+            <div class="emp-meta"><span class="nik">24051070</span> &middot; Perempuan</div>
+          </div>
+          <span class="grade"><b>4</b></span>
+        </div>
+        <div class="emp-row r-packer">
+          <span class="avatar" aria-hidden="true">PH</span>
+          <div class="emp-main">
+            <div class="emp-name">PUPUT HANDAYANI</div>
+            <div class="emp-meta"><span class="nik">24041421</span> &middot; Perempuan</div>
+          </div>
+          <span class="grade"><b>4</b></span>
+        </div>
+      </div>
+      <div class="emp-group r-rider">
+        <div class="emp-group-head"><span class="role-dot" aria-hidden="true"></span><h3>Alfa Rider</h3><span class="emp-count">4 orang</span></div>
+        <div class="emp-row r-rider">
+          <span class="avatar" aria-hidden="true">MR</span>
+          <div class="emp-main">
+            <div class="emp-name">MUHAMAD RAIHAN</div>
+            <div class="emp-meta"><span class="nik">26124406</span> &middot; Laki-laki</div>
+          </div>
+          <span class="grade"><b>3</b></span>
+        </div>
+        <div class="emp-row r-rider">
+          <span class="avatar" aria-hidden="true">AN</span>
+          <div class="emp-main">
+            <div class="emp-name">ABDARIJA NURKAPINDU</div>
+            <div class="emp-meta"><span class="nik">26124488</span> &middot; Laki-laki</div>
+          </div>
+          <span class="grade"><b>3</b></span>
+        </div>
+        <div class="emp-row r-rider">
+          <span class="avatar" aria-hidden="true">AM</span>
+          <div class="emp-main">
+            <div class="emp-name">ATIM MARJUKI</div>
+            <div class="emp-meta"><span class="nik">26124405</span> &middot; Laki-laki</div>
+          </div>
+          <span class="grade"><b>3</b></span>
+        </div>
+        <div class="emp-row r-rider">
+          <span class="avatar" aria-hidden="true">AN</span>
+          <div class="emp-main">
+            <div class="emp-name">AHMAD NAJIYULLAH</div>
+            <div class="emp-meta"><span class="nik">26124404</span> &middot; Laki-laki</div>
+          </div>
+          <span class="grade missing"><b>—</b></span>
+        </div>
+      </div>
+      <p class="emp-note">Grade Ahmad Najiyullah belum tercantum pada data yang dikirim.</p>
+    </div>
   </section>
 
   <footer>
@@ -1512,13 +1707,16 @@ document.addEventListener("keydown", function(e){
 var tabLayout = document.getElementById("tabLayout");
 var tabSignage = document.getElementById("tabSignage");
 var tabPlano = document.getElementById("tabPlano");
+var tabKaryawan = document.getElementById("tabKaryawan");
 function onScroll(){
   var limit = window.innerHeight * 0.45;
-  var plano = document.getElementById("planogram").getBoundingClientRect().top < limit;
-  var signage = !plano && document.getElementById("signage").getBoundingClientRect().top < limit;
-  tabLayout.classList.toggle("active", !plano && !signage);
+  var karyawan = document.getElementById("karyawan").getBoundingClientRect().top < limit;
+  var plano = !karyawan && document.getElementById("planogram").getBoundingClientRect().top < limit;
+  var signage = !karyawan && !plano && document.getElementById("signage").getBoundingClientRect().top < limit;
+  tabLayout.classList.toggle("active", !karyawan && !plano && !signage);
   tabSignage.classList.toggle("active", signage);
   tabPlano.classList.toggle("active", plano);
+  tabKaryawan.classList.toggle("active", karyawan);
 }
 window.addEventListener("scroll", onScroll, {passive:true});
 onScroll();
