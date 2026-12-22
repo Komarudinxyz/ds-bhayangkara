@@ -353,6 +353,14 @@
     flex:none;width:16px;height:16px;border-radius:5px;border:1.5px solid rgba(0,0,0,.4);
     background:var(--sg-bg,var(--chip-line));
   }
+  /* tombol rak diblok penuh sesuai warna raknya (biru Slow, hijau Medium,
+     merah Fast, dst) supaya warna rak langsung terlihat, bukan cuma
+     titik kecil; teks & chevron mengikuti warna kontras signage */
+  #rackBtn[class*="sg-"]{background:var(--sg-bg);color:var(--sg-fg);border-color:rgba(0,0,0,.45)}
+  #rackBtn[class*="sg-"] .fb-lbl{color:var(--sg-fg);opacity:.92}
+  #rackBtn[class*="sg-"] .fb-chev{color:var(--sg-fg)}
+  #rackBtn[class*="sg-"] .fb-dot{display:none}
+  #rackBtn[class*="sg-"][aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--sg-fg)}
 
 
   /* ---------- daftar karyawan ---------- */
@@ -1232,6 +1240,7 @@ function renderDetail(){
 
   /* pilihan aktif tetap terlihat di tombol filter sticky */
   document.getElementById("rackBtnVal").textContent = curRack;
+  document.getElementById("rackBtn").className = "filter-btn" + sgCls(curRack);
   document.getElementById("rackBtnDot").className = "fb-dot" + sgCls(curRack);
   document.getElementById("rackBtnLbl").textContent = sg ? "Rak · " + sg.label : "Rak";
   document.getElementById("shvBtnVal").textContent =
